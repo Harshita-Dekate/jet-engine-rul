@@ -1,0 +1,8 @@
+train_FD*.txt
+test_FD*.txt
+RUL_FD*.txt
+*.parquet
+*.pdf
+*.docx
+*.zip
+.ipynb_checkpoints/
