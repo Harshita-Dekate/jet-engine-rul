@@ -6,3 +6,4 @@ RUL_FD*.txt
 *.docx
 *.zip
 .ipynb_checkpoints/
+*.db
