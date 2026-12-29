@@ -1,0 +1,4 @@
+health_state,total_rows,avg_sensor_4,avg_sensor_11
+Critical,3000,1422.96,47.97
+Healthy,13031,1404.47,47.41
+Warning,4600,1412.43,47.65
