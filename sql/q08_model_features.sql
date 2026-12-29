@@ -1,0 +1,6 @@
+-- Question: What features describe each engine's sensor behaviour for RUL prediction?
+SELECT engine_id, subset, split, time_in_cycles, rul_capped,
+       sensor_2, AVG(sensor_2) OVER w5 AS sensor_2_avg5, sensor_2 - LAG(sensor_2) OVER w AS sensor_2_change, sensor_3, AVG(sensor_3) OVER w5 AS sensor_3_avg5, sensor_3 - LAG(sensor_3) OVER w AS sensor_3_change, sensor_4, AVG(sensor_4) OVER w5 AS sensor_4_avg5, sensor_4 - LAG(sensor_4) OVER w AS sensor_4_change, sensor_7, AVG(sensor_7) OVER w5 AS sensor_7_avg5, sensor_7 - LAG(sensor_7) OVER w AS sensor_7_change, sensor_8, AVG(sensor_8) OVER w5 AS sensor_8_avg5, sensor_8 - LAG(sensor_8) OVER w AS sensor_8_change, sensor_9, AVG(sensor_9) OVER w5 AS sensor_9_avg5, sensor_9 - LAG(sensor_9) OVER w AS sensor_9_change, sensor_11, AVG(sensor_11) OVER w5 AS sensor_11_avg5, sensor_11 - LAG(sensor_11) OVER w AS sensor_11_change, sensor_12, AVG(sensor_12) OVER w5 AS sensor_12_avg5, sensor_12 - LAG(sensor_12) OVER w AS sensor_12_change, sensor_13, AVG(sensor_13) OVER w5 AS sensor_13_avg5, sensor_13 - LAG(sensor_13) OVER w AS sensor_13_change, sensor_14, AVG(sensor_14) OVER w5 AS sensor_14_avg5, sensor_14 - LAG(sensor_14) OVER w AS sensor_14_change
+FROM telemetry
+WINDOW w AS (PARTITION BY engine_id ORDER BY time_in_cycles),
+       w5 AS (w ROWS BETWEEN 4 PRECEDING AND CURRENT ROW)

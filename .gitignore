@@ -7,3 +7,4 @@ RUL_FD*.txt
 *.zip
 .ipynb_checkpoints/
 *.db
+data/exports/model_features.csv
