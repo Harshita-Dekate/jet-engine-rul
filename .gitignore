@@ -8,3 +8,4 @@ RUL_FD*.txt
 .ipynb_checkpoints/
 *.db
 data/exports/model_features.csv
+*_backup.txt
